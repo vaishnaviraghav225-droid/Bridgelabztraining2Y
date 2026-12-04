@@ -1,38 +1,39 @@
 
-import java.util.*;
+import java.util.Stack;
 
 public class Problem3 {
 
-    public static int longestSequence(int arr[]) {
-        HashSet<Integer> set = new HashSet<>();
+    public static void calculateSpan(int price[]) {
+        Stack<Integer> s = new Stack<>();
 
-        for (int num : arr) {
-            set.add(num);
-        }
+        int span[] = new int[price.length];
 
-        int longest = 0;
+        for (int i = 0; i < price.length; i++) {
 
-        for (int num : set) {
-
-            if (!set.contains(num - 1)) {
-                int count = 1;
-                int current = num;
-
-                while (set.contains(current + 1)) {
-                    current++;
-                    count++;
-                }
-
-                longest = Math.max(longest, count);
+            while (!s.isEmpty() && price[s.peek()] <= price[i]) {
+                s.pop();
             }
+
+            if (s.isEmpty()) {
+                span[i] = i + 1;
+            } else {
+                span[i] = i - s.peek();
+            }
+
+            s.push(i);
         }
 
-        return longest;
+        System.out.println("Stock Span:");
+
+        for (int i = 0; i < span.length; i++) {
+            System.out.print(span[i] + " ");
+        }
     }
 
     public static void main(String[] args) {
-        int arr[] = {100, 4, 200, 1, 3, 2};
 
-        System.out.println("Longest Sequence: " + longestSequence(arr));
+        int price[] = {100, 80, 60, 70, 60, 75, 85};
+
+        calculateSpan(price);
     }
 }

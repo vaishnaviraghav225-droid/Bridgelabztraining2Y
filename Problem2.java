@@ -1,29 +1,44 @@
 
-import java.util.*;
+import java.util.Stack;
 
 public class Problem2 {
 
-    public static boolean checkPair(int arr[], int target) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-
-        for (int num : arr) {
-            int rem = target - num;
-
-            if (map.containsKey(rem)) {
-                System.out.println("Pair: " + rem + ", " + num);
-                return true;
-            }
-
-            map.put(num, 1);
+    public static void sortStack(Stack<Integer> s) {
+        if (s.isEmpty()) {
+            return;
         }
 
-        return false;
+        int temp = s.pop();
+
+        sortStack(s);
+
+        insertSorted(s, temp);
+    }
+
+    public static void insertSorted(Stack<Integer> s, int value) {
+        if (s.isEmpty() || s.peek() <= value) {
+            s.push(value);
+            return;
+        }
+
+        int temp = s.pop();
+
+        insertSorted(s, value);
+
+        s.push(temp);
     }
 
     public static void main(String[] args) {
-        int arr[] = {10, 15, 3, 7};
-        int target = 17;
+        Stack<Integer> s = new Stack<>();
 
-        System.out.println(checkPair(arr, target));
+        s.push(30);
+        s.push(10);
+        s.push(50);
+        s.push(20);
+        s.push(40);
+
+        sortStack(s);
+
+        System.out.println("Sorted Stack: " + s);
     }
 }

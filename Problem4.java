@@ -3,67 +3,33 @@ import java.util.*;
 
 public class Problem4 {
 
-    static class MyHashMap {
-        LinkedList<int[]> map[];
+    public static void slidingWindow(int arr[], int k) {
+        Deque<Integer> dq = new LinkedList<>();
 
-        public MyHashMap() {
-            map = new LinkedList[10];
+        for (int i = 0; i < arr.length; i++) {
 
-            for (int i = 0; i < 10; i++) {
-                map[i] = new LinkedList<>();
-            }
-        }
-
-        public void put(int key, int value) {
-            int index = key % 10;
-
-            for (int pair[] : map[index]) {
-                if (pair[0] == key) {
-                    pair[1] = value;
-                    return;
-                }
+            while (!dq.isEmpty() && dq.peekFirst() <= i - k) {
+                dq.pollFirst();
             }
 
-            map[index].add(new int[]{key, value});
-        }
-
-        public int get(int key) {
-            int index = key % 10;
-
-            for (int pair[] : map[index]) {
-                if (pair[0] == key) {
-                    return pair[1];
-                }
+            while (!dq.isEmpty() && arr[dq.peekLast()] <= arr[i]) {
+                dq.pollLast();
             }
 
-            return -1;
-        }
+            dq.addLast(i);
 
-        public void remove(int key) {
-            int index = key % 10;
-
-            for (int pair[] : map[index]) {
-                if (pair[0] == key) {
-                    map[index].remove(pair);
-                    return;
-                }
+            if (i >= k - 1) {
+                System.out.print(arr[dq.peekFirst()] + " ");
             }
         }
     }
 
     public static void main(String[] args) {
-        MyHashMap hm = new MyHashMap();
 
-        hm.put(1, 100);
-        hm.put(2, 200);
-        hm.put(11, 300);
+        int arr[] = {1, 3, -1, -3, 5, 3, 6, 7};
+        int k = 3;
 
-        System.out.println(hm.get(1));
-        System.out.println(hm.get(2));
-        System.out.println(hm.get(11));
-
-        hm.remove(2);
-
-        System.out.println(hm.get(2));
+        System.out.println("Maximum elements in each window:");
+        slidingWindow(arr, k);
     }
 }

@@ -1,34 +1,42 @@
 
-import java.util.*;
+import java.util.Stack;
 
 public class Problem1 {
+    Stack<Integer> s1 = new Stack<>();
+    Stack<Integer> s2 = new Stack<>();
 
-    public static void findSubarrays(int arr[]) {
-        HashMap<Integer, ArrayList<Integer>> map = new HashMap<>();
+    public void enqueue(int data) {
+        s1.push(data);
+        System.out.println(data + " inserted");
+    }
 
-        int sum = 0;
-
-        for (int i = 0; i < arr.length; i++) {
-            sum += arr[i];
-
-            if (sum == 0) {
-                System.out.println("Subarray: 0 to " + i);
-            }
-
-            if (map.containsKey(sum)) {
-                for (int index : map.get(sum)) {
-                    System.out.println("Subarray: " + (index + 1) + " to " + i);
-                }
-            }
-
-            map.putIfAbsent(sum, new ArrayList<>());
-            map.get(sum).add(i);
+    public int dequeue() {
+        if (s1.isEmpty() && s2.isEmpty()) {
+            System.out.println("Queue is empty");
+            return -1;
         }
+
+        if (s2.isEmpty()) {
+            while (!s1.isEmpty()) {
+                s2.push(s1.pop());
+            }
+        }
+
+        return s2.pop();
     }
 
     public static void main(String[] args) {
-        int arr[] = {1, 2, -3, 3, -1, -2};
+        Problem1 q = new Problem1();
 
-        findSubarrays(arr);
+        q.enqueue(10);
+        q.enqueue(20);
+        q.enqueue(30);
+
+        System.out.println("Deleted: " + q.dequeue());
+        System.out.println("Deleted: " + q.dequeue());
+
+        q.enqueue(40);
+
+        System.out.println("Deleted: " + q.dequeue());
     }
 }
