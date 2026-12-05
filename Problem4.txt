@@ -1,0 +1,23 @@
+function search(grid, word, row, col, index):
+
+    if index == word.length:
+        return true
+
+    if row or col is outside grid:
+        return false
+
+    if grid[row][col] != word[index]:
+        return false
+
+    if cell is already visited:
+        return false
+
+    mark cell as visited
+
+    search in all 8 directions
+
+    if any direction returns true:
+        return true
+
+    unmark cell
+    return false

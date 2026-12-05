@@ -1,0 +1,10 @@
+function calculateSize(directory):
+    total = 0
+
+    for each item in directory:
+        if item is a file:
+            total = total + item.size
+        else if item is a directory:
+            total = total + calculateSize(item)
+
+    return total

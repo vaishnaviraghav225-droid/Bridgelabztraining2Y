@@ -1,0 +1,16 @@
+calculateSize(project)
+    calculateSize(src)
+        main.java = 100
+        utils.java = 50
+    returns 150
+
+    calculateSize(docs)
+        readme.txt = 10
+        calculateSize(guides)
+            setup.pdf = 200
+        returns 200
+    returns 210
+
+    config.xml = 20
+
+returns 380 KB

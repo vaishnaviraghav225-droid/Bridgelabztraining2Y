@@ -1,0 +1,9 @@
+project/
+├── src/
+│   ├── main.java (100 KB)
+│   └── utils.java (50 KB)
+├── docs/
+│   ├── readme.txt (10 KB)
+│   └── guides/
+│       └── setup.pdf (200 KB)
+└── config.xml (20 KB)
